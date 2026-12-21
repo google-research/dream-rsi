@@ -1,7 +1,7 @@
-# DREAM-RSI
+# DREAM-RSI (ICLR2027)
 
 This is the code for **DREAM-RSI: Recursive Self-Improvement Through Evolving
-Worlds**.
+Worlds (ICLR2027)** .
 
 DREAM-RSI improves the *exploration policy*, which decides how a coding agent
 spends its discovery budget. The method repeats rounds of two phases:
