@@ -206,6 +206,13 @@ its replay results. `discover_summary.json` names the selected version. If a
 rewrite beats the current policy, it is copied to `policy/method.py` and
 explores the next round.
 
+To check how much replay reward a policy could earn just by stopping the
+starting search at different waves, run
+`dream-rsi learning diagnose --results PATH` on a round's `proposal_results/`.
+It reports the actual default run, a stopping-only control and an exact
+hindsight ceiling. See [Replay diagnostics](dream_rsi/learning/replay_diagnostics/README.md)
+for held-out evaluation and per-decision losses.
+
 ## Agents
 
 The paper's experiments use Gemini (`AGENT=gemini`, the default). By
@@ -260,6 +267,7 @@ The launch scripts call the `dream-rsi` command line. You can also run it as
 | `dream-rsi explore archive` | Move the finished round to `history/iter<NNN>/` |
 | `dream-rsi learning export` | Write a round's `raw_scores.json` |
 | `dream-rsi learning replay` | Replay the starting policy and another policy on a recorded round |
+| `dream-rsi learning diagnose` | Compare an archived sweep with a stopping control and hindsight ceiling |
 | `dream-rsi learning allocate` | Create a learning job from a workspace |
 | `dream-rsi learning discover` | Run offline policy learning on a learning job |
 | `dream-rsi learning directions` | Summarize the explored directions (guidance ablation) |
