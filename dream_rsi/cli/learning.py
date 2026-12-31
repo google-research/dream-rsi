@@ -83,6 +83,23 @@ def cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_diagnose(args: argparse.Namespace) -> int:
+    from dream_rsi.learning.replay_diagnostics.report import diagnose
+
+    try:
+        report = diagnose(
+            args.results,
+            trace_pool=args.trace_pool,
+            fit_worlds=args.fit_worlds,
+            attribute=args.attribute,
+        )
+        print(json.dumps(report, indent=2, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"ERROR: cannot diagnose {args.results}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def cmd_allocate(args: argparse.Namespace) -> int:
     from dream_rsi.learning.allocate import allocate_learning_workspace
 
@@ -218,6 +235,22 @@ def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
     s.add_argument("--max-refine", type=int, default=None)
     s.add_argument("--budget", type=int, default=None)
     s.set_defaults(func=cmd_replay)
+
+    s = sub.add_parser(
+        "diagnose", help="compare an archived sweep with a stopping control and hindsight ceiling"
+    )
+    s.add_argument(
+        "--results", type=Path, required=True, help="directory containing beta_sweep.json"
+    )
+    s.add_argument("--trace-pool", type=Path, help="relocated pool (default: archived trace paths)")
+    s.add_argument(
+        "--fit-worlds",
+        type=int,
+        metavar="N",
+        help="fit stopping on the first N scorable worlds and evaluate on later worlds",
+    )
+    s.add_argument("--attribute", action="store_true", help="include per-batch and stopping losses")
+    s.set_defaults(func=cmd_diagnose)
 
     s = sub.add_parser("export", help="workspace → raw_scores.json")
     s.add_argument("--workspace", "-w", type=Path, required=True)

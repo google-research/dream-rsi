@@ -19,9 +19,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-from dream_rsi.cli import explore, evolve, learning
+from dream_rsi.cli import evolve, explore, learning
 from dream_rsi.cli._common import install_sigint_handler, load_dotenv
-
 
 SECTIONS = ("explore", "learning", "evolve")
 
@@ -49,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub.add_parser(
         "learning",
-        help="offline learning: replay | export | allocate | discover | directions",
+        help="offline learning: replay | diagnose | export | allocate | discover | directions",
     )
     sub.add_parser("evolve", help="full loop: explore → learning → promote, repeated")
 
